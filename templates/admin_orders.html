@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Order History{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Order History</h2>
+    <div class="mb-3">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back to Admin Dashboard</a>
+    </div>
+    <table class="table table-bordered text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>User</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Ordered On</th>
+                <th>Product</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+                {% set product_count = order.products | length %}
+                {% for item in order.products %}
+                <tr>
+                    {% if loop.first %}
+                        <td rowspan="{{ product_count }}">{{ order.order_id }}</td>
+                        <td rowspan="{{ product_count }}">{{ order.username }}</td>
+                        <td rowspan="{{ product_count }}">₹{{ order.total_amount }}</td>
+                        <td rowspan="{{ product_count }}">{{ order.status }}</td>
+                        <td rowspan="{{ product_count }}">{{ order.created_at }}</td>
+                    {% endif %}
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                </tr>
+                {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

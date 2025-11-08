@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📦 My Orders</h2>
+        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-outline-secondary btn-sm">← Back to Products</a>
+    </div>
+
+    {% if orders %}
+    <div class="row g-3">
+        {% for order in orders %}
+        <div class="col-md-12">
+            <div class="card shadow-sm border-0">
+                
+                <!-- Order Header -->
+                <div class="card-header d-flex justify-content-between align-items-center bg-light">
+                    <div>
+                        <strong>Order:{{ order.order_id }}</strong> | {{ order.order_date|datetimeformat('%d %b %Y, %I:%M %p') }}
+                    </div>
+                    <div>
+                        <span class="badge 
+                            {% if order.status == 'Completed' %}bg-success
+                            {% elif order.status == 'Pending' %}bg-warning text-dark
+                            {% else %}bg-secondary{% endif %}">
+                            {{ order.status }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                <div class="card-body">
+                    <div class="row g-3">
+                        {% for item in order['items'] %}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 border">
+                                <img src="{{ url_for('static', filename='images/products/' + (item.image_path or 'placeholder.png')) }}" 
+                                     class="card-img-top" alt="{{ item.product_name }}" style="height:150px; object-fit:cover;">
+                                <div class="card-body text-center p-2">
+                                    <h6 class="mb-1">{{ item.product_name }}</h6>
+                                    <small>Qty: {{ item.quantity }}</small><br>
+                                    <small class="text-muted">₹{{ item.price }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Order Footer -->
+                <div class="card-footer d-flex justify-content-between bg-light">
+                    <span><strong>Total:</strong> ₹{{ order.total_amount }}</span>
+                    <!-- <span class="text-muted"><em>Status:</em> {{ order.status }}</span> -->
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center mt-5">
+        <p class="text-muted fs-5">You haven’t placed any orders yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

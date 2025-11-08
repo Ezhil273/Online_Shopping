@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Seller Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="text-center">Seller Dashboard</h2>
+
+<hr>
+<h4>Add Product</h4>
+<form action="{{ url_for('add_product') }}" method="POST" enctype="multipart/form-data" class="mb-4">
+    <div class="mb-3">
+        <input type="text" name="name" placeholder="Product Name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <textarea name="description" placeholder="Description" class="form-control" required></textarea>
+    </div>
+    <div class="mb-3">
+        <input type="number" step="0.01" name="price" placeholder="Price" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <input type="number" name="quantity" placeholder="Quantity" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <input type="file" name="image" class="form-control" required>
+    </div>
+    <div class="text-center">
+        <button class="btn btn-primary">Add Product</button>
+    </div>
+</form>
+
+<hr>
+<h4>Your Products</h4>
+
+<table class="table table-bordered align-middle text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Image Upload</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in products %}
+        <tr>
+            <td>
+                <img src="{{ url_for('static', filename='images/products/' + (p.image_path or 'placeholder.png')) }}" width="60" height="60" style="object-fit:cover; border-radius:5px;">
+            </td>
+            <form action="{{ url_for('edit_product', pid=p.product_id) }}" method="POST" enctype="multipart/form-data">
+                <td><input type="text" name="name" value="{{ p.name }}" class="form-control form-control-sm"></td>
+                <td><input type="text" name="description" value="{{ p.description }}" class="form-control form-control-sm"></td>
+                <td><input type="number" name="price" value="{{ p.price }}" class="form-control form-control-sm"></td>
+                <td><input type="number" name="quantity" value="{{ p.quantity }}" class="form-control form-control-sm"></td>
+                <td><input type="file" name="image" class="form-control form-control-sm"></td>
+                <td>
+                    <button class="btn btn-sm btn-success">Update</button>
+                    <a href="{{ url_for('delete_product', pid=p.product_id) }}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

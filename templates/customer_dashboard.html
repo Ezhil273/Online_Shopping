@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Header with Orders Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🛍️ Available Products</h2>
+        <a href="{{ url_for('customer_orders') }}" class="btn btn-outline-primary">My Orders</a>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="d-flex flex-wrap justify-content-center">
+        {% for product in products %}
+        <div class="card m-2 shadow-sm" style="width: 18rem;">
+            <!-- Product Image -->
+            <img src="{{ url_for('static', filename='images/products/' + (product.image_path or 'placeholder.png')) }}"
+                 class="card-img-top" alt="{{ product.name }}" style="height:200px; object-fit:cover;">
+
+            <!-- Product Info -->
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">₹{{ product.price }}</p>
+                <a href="{{ url_for('view_product', pid=product.product_id) }}" class="btn btn-primary btn-sm mt-2">
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
